@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Context Lens · 日志精简工作台</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap top">
+ <div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 11 18 3l15 8-15 8Z" fill="#4466ff"/><path d="M3 15l15 8 15-8v6l-15 8L3 21Z" fill="#2238dc"/><path d="M3 25l15 8 15-8" stroke="#809cff" stroke-width="2.5" fill="none"/></svg>Context Lens</div>
+ <div class="right"><span class="local"><i data-icon="shield"></i><span data-t="local"></span></span>
+ <button class="plain" id="bench"><i data-icon="chart"></i><span data-t="bench"></span></button>
+ <button class="plain" id="help"><i data-icon="book"></i><span data-t="help"></span></button>
+ <button id="lang" class="plain"><i data-icon="globe"></i><span id="language">EN</span></button></div>
+</div></header>
+<main class="wrap">
+ <div class="heading">
+  <h1 data-t="title"></h1>
+  <div class="tools">
+   <label class="sample"><i data-icon="layers"></i><select id="sample" data-label="demo"><option value="" disabled data-t="custom"></option><option value="0" selected data-t="port"></option><option value="1" data-t="build"></option><option value="2" data-t="sync"></option></select><i data-icon="down"></i></label>
+   <button id="import"><i data-icon="upload"></i><span data-t="import"></span></button>
+   <input type="file" id="file" accept=".log,.txt,.json,.jsonl,.csv,text/plain" hidden>
+  </div>
+ </div>
+ <section class="summary" aria-label="Metrics">
+  <svg id="ribbon" viewBox="0 0 520 150" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div class="hero"><div id="deltaLabel" data-t="saved"></div><strong id="reduction">0%</strong></div>
+  <div class="counts">
+    <div><span data-t="chars"></span><b><span id="before"></span><i data-icon="arrow"></i><span id="after"></span></b></div>
+    <div><span data-t="dupes"></span><b id="duplicates"></b></div>
+    <div><span data-t="masks"></span><b id="masked"></b></div>
+  </div>
+ </section>
+ <section class="settings">
+  <label class="search"><i data-icon="search"></i><input type="search" id="query" maxlength="128" data-label="focus" autocomplete="off" spellcheck="false"></label>
+  <label class="budget"><span data-t="budget"></span><input id="budget" type="number" value="1200" min="32" max="100000" step="1" inputmode="numeric"></label>
+  <label class="toggle"><input type="checkbox" id="redact" checked><span class="track"></span><span data-t="redact"></span></label>
+ </section>
+ <div id="notice" hidden role="status"></div>
+ <div class="panes">
+  <section class="panel">
+   <div class="bar"><h2><i data-icon="terminal"></i><label for="source" data-t="raw"></label><small id="lineCount"></small></h2>
+    <button class="plain" id="clear"><i data-icon="trash"></i><span data-t="clear"></span></button></div>
+   <div class="editor"><div id="gutter" aria-hidden="true"></div><textarea id="source" wrap="off" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="none"></textarea></div>
+   <div class="foot"><span id="origin"></span><span>UTF-8</span></div>
+  </section>
+  <section class="panel">
+   <div class="bar"><h2><i data-icon="filter"></i><span data-t="result"></span><small id="outCount"></small></h2>
+    <div class="actions"><button class="plain" id="download" data-label="download"><i data-icon="download"></i></button>
+    <button id="copy" class="primary"><i data-icon="copy"></i><span data-t="copy"></span></button></div></div>
+   <div id="output" tabindex="0"></div>
+   <div class="foot"><span data-t="trace"></span><span id="usage"></span></div>
+  </section>
+ </div>
+ <footer><span>Context Lens  /  v1.0</span><span data-t="disclaimer"></span></footer>
+</main>
+<dialog id="compare" aria-labelledby="benchTitle">
+ <div class="bar"><h2 data-t="benchTitle" id="benchTitle"></h2><button class="plain" id="closeBench" data-label="close"><i data-icon="x"></i></button></div>
+ <div class="prose compareBody">
+  <p data-t="method"></p>
+  <label for="slider"><span data-t="budget"></span><output id="sliderValue" for="slider"></output></label>
+  <input type="range" id="slider" min="40" max="1300" value="320" step="10">
+  <div id="scores" aria-live="polite"></div>
+  <details><summary data-t="criteria"></summary><div id="markers"></div></details>
+  <p data-t="caveat"></p>
+ </div>
+</dialog>
+<dialog id="guide">
+ <div class="bar"><h2 data-t="help"></h2><button class="plain" id="close" data-label="close"><i data-icon="x"></i></button></div>
+ <div class="prose" id="prose"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script src="core.js"></script><script src="samples.js"></script><script src="app.js"></script>
+</body></html>
